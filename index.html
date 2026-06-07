@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bartz Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {
+  background: #050505;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding-bottom: 40px;
+  transition: 0.3s;
+}
+
+/* HEADER - WARNA GANTI OTOMATIS */
+.header {
+  background: #0a0a0a;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--main-color);
+  box-shadow: 0 0 25px var(--glow-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: 0.3s;
+}
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--main-color);
+  text-shadow: 0 0 20px var(--glow-color), 0 0 40px var(--glow-color);
+  letter-spacing: 2px;
+}
+.btn-cs {
+  background: var(--main-color);
+  color: #000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.8rem;
+  box-shadow: 0 0 20px var(--glow-color);
+}
+.btn-cs:hover {
+  box-shadow: 0 0 35px var(--main-color);
+}
+
+/* FILTER */
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 16px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar {display: none}
+.filter-btn {
+  background: #111;
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+.filter-btn.active {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #000;
+  box-shadow: 0 0 25px var(--glow-color);
+}
+
+/* LIST PRODUK */
+.container {
+  padding: 0 12px;
+}
+.section-title {
+  color: var(--text-color);
+  font-size: 0.85rem;
+  margin: 16px 0 10px;
+  text-shadow: 0 0 15px var(--glow-color);
+  font-weight: 700;
+}
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  background: #111;
+  border: 2px solid var(--main-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+.item:active {
+  background: var(--active-bg);
+  transform: scale(0.98);
+  box-shadow: 0 0 30px var(--glow-color);
+}
+.item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.item-price {
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--main-color);
+  text-shadow: 0 0 15px var(--glow-color);
+}
+
+/* MODAL PAYMENT */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;top: 0;
+  width: 100%;height: 100%;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: #0a0a0a;
+  border-radius: 16px;
+  max-width: 400px;
+  margin: 20% auto;
+  padding: 22px;
+  border: 3px solid var(--main-color);
+  box-shadow: 0 0 50px var(--glow-color);
+}
+.close {
+  float: right;
+  color: var(--main-color);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  text-shadow: 0 0 15px var(--glow-color);
+}
+.modal-content h4 {
+  color: var(--main-color);
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  text-shadow: 0 0 20px var(--glow-color);
+  font-weight: 900;
+}
+
+/* PAYMENT BOX */
+.payment-box {
+  background: #000;
+  border: 3px solid var(--main-color);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 25px var(--glow-color);
+}
+.payment-box h5 {
+  color: var(--main-color);
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  text-shadow: 0 0 15px var(--glow-color);
+  font-weight: 700;
+}
+.payment-item {
+  background: #111;
+  border-left: 5px solid var(--main-color);
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.payment-warning {
+  color: var(--main-color);
+  font-size: 0.75rem;
+  text-align: center;
+  margin-top: 6px;
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--glow-color);
+}
+
+/* ORDER INFO */
+.order-info {
+  background: #000;
+  border: 2px solid var(--main-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: var(--main-color);
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 0 20px var(--glow-color);
+  font-weight: 700;
+}
+
+/* BUTTONS */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-confirm {
+  flex: 1;
+  background: var(--main-color);
+  border: none;
+  color: #000;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--glow-color);
+}
+.btn-qris {
+  flex: 1;
+  background: #ff5500;
+  border: none;
+  color: #000;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,85,0,0.8);
+}
+.btn-confirm:hover {
+  box-shadow: 0 0 35px var(--main-color);
+  transform: scale(1.03);
+}
+.btn-qris:hover {
+  box-shadow: 0 0 35px rgba(255,85,0,1);
+  transform: scale(1.03);
+}
+
+/* WARNA DEFAULT MERAH */
+:root {
+  --main-color: #ff0033;
+  --glow-color: rgba(255,0,51,0.8);
+  --border-color: #ff0033;
+  --text-color: #ff6666;
+  --active-bg: #1a0005;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>BARTZ MARKET</h1>
+  <a href="https://wa.me/628217648434" target="_blank" class="btn-cs">Hubungi CS</a>
+</div>
+
+<!-- FILTER -->
+<div class="filters">
+  <button class="filter-btn active" onclick="filterCat('all', this, '#ff0033')">Semua</button>
+  <button class="filter-btn" onclick="filterCat('apk', this, '#ff0033')">APK JB</button>
+  <button class="filter-btn" onclick="filterCat('drive', this, '#00aaff')">Drive</button>
+  <button class="filter-btn" onclick="filterCat('toba', this, '#aa00ff')">Toba</button>
+  <button class="filter-btn" onclick="filterCat('followers', this, '#00ff55')">Followers</button>
+</div>
+
+<!-- LIST PRODUK -->
+<div class="container">
+  <p class="section-title">SEMUA PRODUK (37)</p>
+  <div class="item-list" id="productList">
+
+    <!-- APK JB - MERAH -->
+    <div class="item" data-cat="apk" onclick="openPayment('APK Beku Payment', '2K')"><span class="item-name">APK Beku Payment</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('Banned/Unbanned WA', '2K')"><span class="item-name">Banned/Unbanned WA</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('Fake KTP', '2K')"><span class="item-name">Fake KTP</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('APK Push Kontak', '2K')"><span class="item-name">APK Push Kontak</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('APK Auto SV Kontak', '2K')"><span class="item-name">APK Auto SV Kontak</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('APK QRIS No KTP', '2K')"><span class="item-name">APK QRIS No KTP</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('APK Banned', '2K')"><span class="item-name">APK Banned</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('APK Kucing', '2K')"><span class="item-name">APK Kucing</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('MT Manager', '5K')"><span class="item-name">MT Manager</span><span class="item-price">Rp5.000</span></div>
+    <div class="item" data-cat="apk" onclick="openPayment('TAKE ALL APK JB', '10K')"><span class="item-name">TAKE ALL APK JB</span><span class="item-price">Rp10.000</span></div>
+
+    <!-- DRIVE - BIRU -->
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Member 20 Hari', '10K')"><span class="item-name">Getsuzo Member 20 Hari</span><span class="item-price">Rp10.000</span></div>
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Member 40 Hari', '15K')"><span class="item-name">Getsuzo Member 40 Hari</span><span class="item-price">Rp15.000</span></div>
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Member Permanen', '20K')"><span class="item-name">Getsuzo Member Permanen</span><span class="item-price">Rp20.000</span></div>
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Reseller 1 Bulan', '35K')"><span class="item-name">Getsuzo Reseller 1 Bulan</span><span class="item-price">Rp35.000</span></div>
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Reseller Permanen', '40K')"><span class="item-name">Getsuzo Reseller Permanen</span><span class="item-price">Rp40.000</span></div>
+    <div class="item" data-cat="drive" onclick="openPayment('Getsuzo Partner Permanen', '50K')"><span class="item-name">Getsuzo Partner Permanen</span><span class="item-price">Rp50.000</span></div>
+
+    <!-- TOBA - UNGU -->
+    <div class="item" data-cat="toba" onclick="openPayment('Toba Member Permanen', '30K')"><span class="item-name">Toba Member Permanen</span><span class="item-price">Rp30.000</span></div>
+    <div class="item" data-cat="toba" onclick="openPayment('Toba VIP Permanen', '35K')"><span class="item-name">Toba VIP Permanen</span><span class="item-price">Rp35.000</span></div>
+    <div class="item" data-cat="toba" onclick="openPayment('Toba Reseller Permanen', '40K')"><span class="item-name">Toba Reseller Permanen</span><span class="item-price">Rp40.000</span></div>
+    <div class="item" data-cat="toba" onclick="openPayment('Toba Owner Permanen', '50K')"><span class="item-name">Toba Owner Permanen</span><span class="item-price">Rp50.000</span></div>
+
+    <!-- FOLLOWERS - HIJAU -->
+    <div class="item" data-cat="followers" onclick="openPayment('IG Followers 100', '1K')"><span class="item-name">IG Followers 100</span><span class="item-price">Rp1.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Followers 200', '2K')"><span class="item-name">IG Followers 200</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Followers 300', '3K')"><span class="item-name">IG Followers 300</span><span class="item-price">Rp3.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Followers 400', '4K')"><span class="item-name">IG Followers 400</span><span class="item-price">Rp4.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Followers 500', '5K')"><span class="item-name">IG Followers 500</span><span class="item-price">Rp5.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Followers 100', '3K')"><span class="item-name">TT Followers 100</span><span class="item-price">Rp3.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Followers 200', '6K')"><span class="item-name">TT Followers 200</span><span class="item-price">Rp6.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Followers 300', '9K')"><span class="item-name">TT Followers 300</span><span class="item-price">Rp9.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Followers 400', '12K')"><span class="item-name">TT Followers 400</span><span class="item-price">Rp12.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Followers 500', '15K')"><span class="item-name">TT Followers 500</span><span class="item-price">Rp15.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('WA Channel 100', '5K')"><span class="item-name">WA Channel 100</span><span class="item-price">Rp5.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('WA Channel 200', '10K')"><span class="item-name">WA Channel 200</span><span class="item-price">Rp10.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('WA Channel 300', '15K')"><span class="item-name">WA Channel 300</span><span class="item-price">Rp15.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('WA Channel 400', '20K')"><span class="item-name">WA Channel 400</span><span class="item-price">Rp20.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('WA Channel 500', '25K')"><span class="item-name">WA Channel 500</span><span class="item-price">Rp25.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Viewers 100K', '2K')"><span class="item-name">IG Viewers 100K</span><span class="item-price">Rp2.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Viewers 200K', '3K')"><span class="item-name">IG Viewers 200K</span><span class="item-price">Rp3.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Viewers 300K', '5K')"><span class="item-name">IG Viewers 300K</span><span class="item-price">Rp5.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Viewers 400K', '7K')"><span class="item-name">IG Viewers 400K</span><span class="item-price">Rp7.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('IG Viewers 500K', '10K')"><span class="item-name">IG Viewers 500K</span><span class="item-price">Rp10.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Viewers 100K', '15K')"><span class="item-name">TT Viewers 100K</span><span class="item-price">Rp15.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Viewers 200K', '16K')"><span class="item-name">TT Viewers 200K</span><span class="item-price">Rp16.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Viewers 300K', '18K')"><span class="item-name">TT Viewers 300K</span><span class="item-price">Rp18.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Viewers 400K', '20K')"><span class="item-name">TT Viewers 400K</span><span class="item-price">Rp20.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('TT Viewers 500K', '25K')"><span class="item-name">TT Viewers 500K</span><span class="item-price">Rp25.000</span></div>
+    <div class="item" data-cat="followers" onclick="openPayment('APK Suntik + Tutor', '5K')"><span class="item-name">APK Suntik + Tutor</span><span class="item-price">Rp5.000</span></div>
+
+  </div>
+</div>
+
+<!-- MODAL PAYMENT -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePayment()">&times;</span>
+    <h4>💳 PEMBAYARAN</h4>
+    
+    <div class="order-info" id="orderInfo">Loading...</div>
+    
+    <div class="payment-box">
+      <h5>⚠️ TRANSFER KE NOMOR INI ⚠️</h5>
+      <div class="payment-item">DANA : 0882-8678-1325 A/N BARTZ</div>
+      <div class="payment-item">GOPAY : 0882-8678-1325 A/N BARTZ</div>
+      <div class="payment-warning">NO FEE = NO PROSES | SS BUKTI TF FULL</div>
+    </div>
+    
+    <div class="btn-group">
+      <button class="btn-confirm" onclick="confirmPayment()">✅ KONFIRMASI BAYAR</button>
+      <button class="btn-qris" onclick="requestQRIS()">📲 QRIS MINTA ADMIN</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentProduct = '';
+let currentPrice = '';
+
+function setTheme(color) {
+  const glow = color + 'CC';
+  document.documentElement.style.setProperty('--main-color', color);
+  document.documentElement.style.setProperty('--glow-color', glow);
+  document.documentElement.style.setProperty('--border-color', color);
+  document.documentElement.style.setProperty('--text-color', color + 'AA');
+  
+  // active bg beda per warna
+  const activeBg = color === '#ff0033' ? '#1a0005' : 
+                   color === '#00aaff' ? '#001a2a' :
+                   color === '#aa00ff' ? '#1a001a' : '#001a0a';
+  document.documentElement.style.setProperty('--active-bg', activeBg);
+}
+
+function filterCat(cat, btn, color) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  setTheme(color);
+  
+  document.querySelectorAll('.item').forEach(item => {
+    if(cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+  
+  const total = cat === 'all'? document.querySelectorAll('.item').length : document.querySelectorAll(`.item[data-cat="${cat}"]`).length;
+  document.querySelector('.section-title').textContent = `SEMUA PRODUK (${total})`;
+}
+
+function openPayment(product, price) {
+  currentProduct = product;
+  currentPrice = price;
+  document.getElementById('orderInfo').innerHTML = `<b>${product}</b><br>Harga: Rp ${price}`;
+  document.getElementById('paymentModal').style.display = 'block';
+}
+
+function closePayment() {
+  document.getElementById('paymentModal').style.display = 'none';
+}
+
+function confirmPayment() {
+  const pesan = `✅ KONFIRMASI PEMBAYARAN
+━━━━━━━━━━━━
+📦 Produk: ${currentProduct}
+💰 Harga: Rp ${currentPrice}
+💳 Metode: DANA/GOPAY 0882-8678-1325
+━━━━━━━━━━━━
+Sudah transfer, mohon diproses. Bukti TF menyusul.`;
+  
+  window.open(`https://wa.me/628217648434?text=${encodeURIComponent(pesan)}`, '_blank');
+  closePayment();
+}
+
+function requestQRIS() {
+  const pesan = `📲 MINTA QRIS ADMIN
+━━━━━━━━━━━━
+📦 Produk: ${currentProduct}
+💰 Harga: Rp ${currentPrice}
+━━━━━━━━━━━━
+Tolong kirim QRIS pembayaran`;
+  
+  window.open(`https://wa.me/628217648434?text=${encodeURIComponent(pesan)}`, '_blank');
+  closePayment();
+}
+
+window.onclick = function(event) {
+  if (event.target == document.getElementById('paymentModal')) {
+    closePayment();
+  }
+}
+</script>
+</body>
+</html>
